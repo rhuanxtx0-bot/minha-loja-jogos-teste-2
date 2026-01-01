@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Games | Futuro do Gaming</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="cdnjs.cloudflare.com">
+    <style>
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .game-card:hover { transform: translateY(-10px); border-color: #8b5cf6; box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+        body { background: radial-gradient(circle at top, #1e1b4b 0%, #09090b 100%); min-height: 100vh; }
+    </style>
+</head>
+<body class="text-gray-100">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 glass px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-black tracking-tighter text-purple-500">NEXUS <span class="text-white">GAMES</span></div>
+        <div class="flex items-center gap-6">
+            <a href="#" class="hover:text-purple-400 transition">Biblioteca</a>
+            <button onclick="toggleCart()" class="relative bg-purple-600 p-2 rounded-full hover:bg-purple-700 transition">
+                <i class="fas fa-shopping-cart px-2"></i>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-xs rounded-full px-1.5">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="text-center py-20 px-4">
+        <h2 class="text-6xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">Upgrade Your Reality</h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto">Acesso instantâneo aos títulos mais esperados de 2026 com chaves globais e segurança total.</p>
+    </header>
+
+    <!-- Vitrine -->
+    <main class="max-w-7xl mx-auto p-6 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        
+        <!-- Jogo 1 -->
+        <div class="game-card glass rounded-2xl overflow-hidden transition-all duration-300">
+            <div class="h-48 bg-cover bg-center" style="background-image: url('images.unsplash.com')"></div>
+            <div class="p-5">
+                <span class="text-xs font-bold text-purple-400 uppercase">Ação / RPG</span>
+                <h3 class="text-xl font-bold mt-1">Cyber Odyssey</h3>
+                <div class="flex justify-between items-center mt-6">
+                    <span class="text-2xl font-bold">R$ 189,90</span>
+                    <button onclick="addToCart('Cyber Odyssey', 189.90)" class="bg-white text-black font-bold py-2 px-4 rounded-lg hover:bg-purple-500 hover:text-white transition">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jogo 2 -->
+        <div class="game-card glass rounded-2xl overflow-hidden transition-all duration-300">
+            <div class="h-48 bg-cover bg-center" style="background-image: url('images.unsplash.com')"></div>
+            <div class="p-5">
+                <span class="text-xs font-bold text-blue-400 uppercase">Simulação</span>
+                <h3 class="text-xl font-bold mt-1">Star Pilot 2026</h3>
+                <div class="flex justify-between items-center mt-6">
+                    <span class="text-2xl font-bold">R$ 124,50</span>
+                    <button onclick="addToCart('Star Pilot 2026', 124.50)" class="bg-white text-black font-bold py-2 px-4 rounded-lg hover:bg-purple-500 hover:text-white transition">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jogo 3 -->
+        <div class="game-card glass rounded-2xl overflow-hidden transition-all duration-300">
+            <div class="h-48 bg-cover bg-center" style="background-image: url('images.unsplash.com')"></div>
+            <div class="p-5">
+                <span class="text-xs font-bold text-green-400 uppercase">Horror</span>
+                <h3 class="text-xl font-bold mt-1">The Void Within</h3>
+                <div class="flex justify-between items-center mt-6">
+                    <span class="text-2xl font-bold">R$ 95,00</span>
+                    <button onclick="addToCart('The Void Within', 95.00)" class="bg-white text-black font-bold py-2 px-4 rounded-lg hover:bg-purple-500 hover:text-white transition">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Sidebar Carrinho (Escondida por padrão) -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-80 glass z-[60] p-6 translate-x-full transition-transform duration-300">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-xl font-bold">Meu Carrinho</h2>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-white"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="cart-items" class="space-y-4 mb-8 max-h-[60vh] overflow-y-auto">
+            <!-- Itens entram aqui via JS -->
+            <p class="text-gray-500 text-center">Carrinho vazio</p>
+        </div>
+        <div class="border-t border-gray-700 pt-4">
+            <div class="flex justify-between font-bold text-xl mb-4">
+                <span>Total:</span>
+                <span id="cart-total text-green-400">R$ 0,00</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-green-600 hover:bg-green-700 py-3 rounded-xl font-bold transition">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.classList.toggle('translate-x-full');
+        }
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            updateCart();
+            // Feedback visual no botão
+            alert(name + " adicionado ao carrinho!");
+        }
+
+        function updateCart() {
+            const container = document.getElementById('cart-items');
+            const countLabel = document.getElementById('cart-count');
+            const totalLabel = document.querySelector('#cart-sidebar .text-xl span:last-child');
+            
+            container.innerHTML = '';
+            total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                container.innerHTML += `
+                    <div class="flex justify-between items-center bg-white/5 p-3 rounded-lg">
+                        <div>
+                            <p class="font-bold text-sm">${item.name}</p>
+                            <p class="text-purple-400 text-xs">R$ ${item.price.toFixed(2)}</p>
+                        </div>
+                        <button onclick="removeItem(${index})" class="text-red-500 text-xs hover:text-red-300">Remover</button>
+                    </div>
+                `;
+            });
+
+            countLabel.innerText = cart.length;
+            totalLabel.innerText = `R$ ${total.toFixed(2)}`;
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function checkout() {
+            if(cart.length === 0) return alert("Seu carrinho está vazio!");
+            alert("Redirecionando para o sistema de pagamento seguro de 2026...");
+            window.location.href = "https://www.mercadopago.com.br"; // Exemplo de redirecionamento
+        }
+    </script>
+</body>
+</html>
